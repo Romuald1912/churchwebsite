@@ -1,0 +1,51 @@
+{
+  "name": "eglise-salvation-website",
+  "version": "1.0.0",
+  "description": "Site web moderne et responsive pour l'Église Salvation",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=/index.html",
+    "build": "npm run minify-css && npm run minify-js",
+    "minify-css": "npx clean-css-cli -o dist/styles.min.css styles.css",
+    "minify-js": "npx terser script.js -o dist/script.min.js --compress --mangle",
+    "optimize-images": "npx imagemin Images/* --out-dir=dist/images --plugin=webp",
+    "lighthouse": "npx lighthouse http://localhost:3000 --output=html --output-path=./lighthouse-report.html",
+    "test": "echo \"Tests à implémenter\" && exit 0"
+  },
+  "keywords": [
+    "église",
+    "salvation",
+    "website",
+    "responsive",
+    "spiritual",
+    "church",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Église Salvation",
+  "license": "MIT",
+  "devDependencies": {
+    "clean-css-cli": "^5.6.2",
+    "http-server": "^14.1.1",
+    "imagemin": "^8.0.1",
+    "imagemin-webp": "^8.0.0",
+    "live-server": "^1.2.2",
+    "lighthouse": "^10.4.0",
+    "terser": "^5.19.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eglise-salvation/website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eglise-salvation/website/issues"
+  },
+  "homepage": "https://eglise-salvation.org",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
